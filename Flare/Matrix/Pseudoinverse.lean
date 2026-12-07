@@ -41,7 +41,7 @@ theorem cutoff_precision (m : Float) (hm : m.isFinite = true)
       _ ≤ (2 : ℝ) ^ (-57 : Int) := zpow_le_zpow_right₀ (by norm_num) (by norm_num)
       _ = u * (1 / 16 : ℝ) := by norm_num [u]
       _ ≤ _ := mul_le_mul_of_nonneg_left hmlo hu
-  have hprod : |value (1.0e-10 : Float) * value m| ≤ (2 : ℝ)^(1000 : Int) := by
+  have hprod : |value (1.0e-10 : Float) * value m| ≤ (2 : ℝ) ^ (1000 : Int) := by
     rw [abs_of_nonneg (mul_nonneg hc0 hm0.le)]
     calc
       _ ≤ 1 * value m := mul_le_mul_of_nonneg_right hc1 hm0.le
@@ -464,8 +464,8 @@ theorem fromSpectrum_accuracy (n : Nat) (e : Spectrum) (hn : n ≤ 12)
       rw [htrans, norm_transpose]
       exact (mul_le_mul hscaledNorm hVnorm (norm_nonneg _) (by norm_num)).trans (by norm_num))
   rw [htrans] at hp
-  have herror (i j : Fin n) : |matrix n n product i j - (V * R * V.transpose) i j| ≤ n * (2 :
-    ℝ)^(-43 : Int) := by
+  have herror (i j : Fin n)
+      : |matrix n n product i j - (V * R * V.transpose) i j| ≤ n * (2 : ℝ) ^ (-43 : Int) := by
     have hmul
         : |((matrix n n scaled - V * R) * V.transpose) i j| ≤ n * (2 * (2 : ℝ) ^ (-45 : Int)) := by
       rw [Matrix.mul_apply]

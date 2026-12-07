@@ -37,8 +37,9 @@ theorem add_right_zero (a b : Float) (ha : a.isFinite = true) (hb : b.isFinite =
     (hb0 : value b = 0)
     : (a + b).isFinite = true ∧ value (a + b) = value a := by
   obtain ⟨sb, hsb⟩ := unpack_zero b hb hb0
-  have he : Flare.Binary64.Value.modelToReal (a + b).toModel =
-      Flare.Binary64.Value.modelToReal a.toModel := by
+  have he
+      : Flare.Binary64.Value.modelToReal (a + b).toModel
+        = Flare.Binary64.Value.modelToReal a.toModel := by
     change Flare.Binary64.Value.modelToReal (Float.Model.pack
       (UnpackedFloat.add Format.binary64 a.toModel.unpack b.toModel.unpack)) = _
     rw [hsb]

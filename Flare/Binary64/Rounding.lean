@@ -25,8 +25,8 @@ theorem round_canonical_value (s : Sign) (m : Nat) (e : Int) (a : Accuracy)
       (ExtendedMantissa.ofMantissaAndAccuracy m a, e) := by
     simp only [shiftToTargetExponent, ht, shiftToExponent, sub_self, Int.toNat_zero,
       HShiftRight.hShiftRight, Nat.repeat, Nat.cast_zero, add_zero]
-  have hround : (ExtendedMantissa.ofMantissaAndAccuracy m a).roundedMantissa = a.roundToNearestEven
-    m := by
+  have hround
+      : (ExtendedMantissa.ofMantissaAndAccuracy m a).roundedMantissa = a.roundToNearestEven m := by
     cases a with
     | exact => rfl
     | inexact o => cases o <;> rfl

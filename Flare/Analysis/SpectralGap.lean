@@ -79,8 +79,9 @@ theorem orthogonal_gap {n : Nat} (A W : Matrix (Fin n) (Fin n) ℝ) (α : ℝ)
     simpa only [conjTranspose_eq_transpose_of_trivial, transpose_transpose]
       using hM.mul_mul_conjTranspose_same W.transpose
   refine ⟨congruence A hA, ?_⟩
-  have he : (W.transpose * A * W) * (W.transpose * A * W) - α • (W.transpose * A * W) =
-      W.transpose * (A * A - α • A) * W := by
+  have he
+      : (W.transpose * A * W) * (W.transpose * A * W) - α • (W.transpose * A * W)
+        = W.transpose * (A * A - α • A) * W := by
     simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
     congr 1
     calc
@@ -183,8 +184,9 @@ theorem orthogonal_truncation {n : Nat} (A W : Matrix (Fin n) (Fin n) ℝ)
       conjTranspose_eq_transpose_of_trivial] using hmp
   · rw [CStarRing.norm_mul_mem_unitary _ hWt, CStarRing.norm_mem_unitary_mul _ hW]
     exact ht.2.2.2.1
-  · have hid : W * diagonal b * W.transpose - A =
-        W * (diagonal b - W.transpose * A * W) * W.transpose := by
+  · have hid
+        : W * diagonal b * W.transpose - A
+          = W * (diagonal b - W.transpose * A * W) * W.transpose := by
       simp only [Matrix.mul_sub, Matrix.sub_mul]
       have heq : W * (W.transpose * A * W) * W.transpose = A := by
         calc

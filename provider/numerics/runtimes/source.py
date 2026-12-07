@@ -106,8 +106,8 @@ def admit_math(runtime,profile=None):
     import platform
     from numerics.integrations.registry import ToolError
     from numerics.workflow.certification import sha
-    if platform.python_implementation() != 'CPython' or sys.version_info[:2] not in ((3,13),(3,14)):
-        raise ToolError('unsupported_tool_version','python_math requires CPython 3.13 or 3.14')
+    if platform.python_implementation() != 'CPython':
+        raise ToolError('unsupported_tool_version','python_math requires CPython')
     operations=profile['operations'] if profile else ['fma']
     if 'fma' in operations and not callable(getattr(math,'fma',None)):
         raise ToolError('missing_tool','The selected Python math library has no fma')

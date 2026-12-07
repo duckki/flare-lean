@@ -26,8 +26,7 @@ lemma mapM_eq_ok_map {α β ε : Type} (a : Array α) (f : α → Except ε β)
     (g : α → β) (h : ∀ x ∈ a.toList, f x = .ok (g x))
     : a.mapM f = .ok (a.map g) := by
   rw [Array.mapM_eq_mapM_toList]
-  have hl (l : List α) (h : ∀ x ∈ l, f x = .ok (g x)) :
-      l.mapM f = .ok (l.map g) := by
+  have hl (l : List α) (h : ∀ x ∈ l, f x = .ok (g x)) : l.mapM f = .ok (l.map g) := by
     induction l with
     | nil => rfl
     | cons x xs ih =>
@@ -109,7 +108,7 @@ lemma dot_relative_step (a b s : Float) (exact M : ℝ) (k : Nat)
     have hkm := mul_le_mul_of_nonneg_right hk' hM0
     norm_num at herr
     nlinarith
-  have hlim : 4 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : 4 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (990 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (992 : Int) := by
@@ -162,7 +161,7 @@ lemma dot_nearest_step (a b s : Float) (exact M : ℝ) (k : Nat)
     have hkm := mul_le_mul_of_nonneg_right hk' hM0
     norm_num at herr
     nlinarith
-  have hlim : 4 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : 4 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (990 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (992 : Int) := by

@@ -250,7 +250,7 @@ theorem tangent_precision (τ : Float) (hτ : τ.isFinite = true)
       dsimp [D]; ring
     rw [he]
     exact ((abs_add_le _ _).trans (add_le_add (by rw [abs_of_pos hD0]) hr)).trans_eq (by ring)
-  have hlarge : |value τ.abs + value r| ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlarge : |value τ.abs + value r| ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 2 * D := hsum.trans (mul_le_mul_of_nonneg_right (by norm_num [u]) hD0.le)
       _ ≤ 2 * (2 : ℝ) ^ (63 : Int) := mul_le_mul_of_nonneg_left hDb (by norm_num)
@@ -326,7 +326,7 @@ theorem diagonal_precision (a b d t : Float) (M : ℝ)
         add_le_add (mul_le_mul_of_nonneg_right htb (abs_nonneg _)) le_rfl
       _ ≤ (1 + 22 * u) * (|value b| + η) := by nlinarith only [mul_nonneg hu hη]
       _ ≤ _ := mul_le_mul_of_nonneg_left hbM (by positivity)
-  have h4M : 4 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have h4M : 4 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (500 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (502 : Int) := by
@@ -409,7 +409,7 @@ theorem pair_precision (t x y : Float) (M : ℝ)
   have hM0 : 0 ≤ M := (add_nonneg hX hη).trans hM
   have hXM : X ≤ M := by change X + η ≤ M at hM; linarith only [hM, hη]
   have hηM : η ≤ M := by change X + η ≤ M at hM; linarith only [hM, hX]
-  have hlarge : 2 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlarge : 2 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 2 * (2 : ℝ) ^ (500 : Int) := mul_le_mul_of_nonneg_left hM' (by norm_num)
       _ = (2 : ℝ) ^ (501 : Int) := by

@@ -202,8 +202,8 @@ theorem gram_mass_bound {n : Nat} (L : Matrix (Fin n) (Fin n) ℝ) (d : Fin n �
   have hnonneg (i : Fin n) : 0 ≤ (L * diagonal d * L.transpose) i i := by
     rw [← henergy]
     exact Finset.sum_nonneg fun k _ => sq_nonneg _
-  have hterm (k : Fin n) : |L i k * d k * L j k| =
-      |L i k * Real.sqrt (d k)| * |L j k * Real.sqrt (d k)| := by
+  have hterm (k : Fin n)
+      : |L i k * d k * L j k| = |L i k * Real.sqrt (d k)| * |L j k * Real.sqrt (d k)| := by
     rw [← abs_mul]
     congr 1
     calc
@@ -302,9 +302,9 @@ theorem weighted_substitution_mass {n columns : Nat}
   have hsum := Finset.sum_le_sum (s := Finset.univ) (fun k _ =>
     mul_le_mul_of_nonneg_left (hrow k j) (abs_nonneg (L i k)))
   have hgram := gram_transport_mass_bound L d X M hd hmass i j
-  have hrearrange : (∑ k, |L i k| * ((1 + β) * d k * (∑ t, |L t k * X t j|) + β * d k * η)) =
-      (1 + β) * (∑ k, |L i k| * d k * ∑ t, |L t k * X t j|) +
-        β * (∑ k, |L i k| * d k) * η := by
+  have hrearrange
+      : (∑ k, |L i k| * ((1 + β) * d k * (∑ t, |L t k * X t j|) + β * d k * η))
+        = (1 + β) * (∑ k, |L i k| * d k * ∑ t, |L t k * X t j|) + β * (∑ k, |L i k| * d k) * η := by
     calc
       _ = ∑ k, ((1 + β) * (|L i k| * d k * ∑ t, |L t k * X t j|) + β * (|L i k| * d k) * η) := by
         apply Finset.sum_congr rfl
@@ -371,8 +371,9 @@ theorem solve_residual_mass {n columns : Nat}
         _ ≤ _ := hh'.trans_eq (by ring)
     exact (mul_le_mul_iff_right₀ (by linarith : 0 < 1 - β)).mp hmul
   have hgram := gram_transport_mass_bound L d X M hd hmass i j
-  have hbackmass : (∑ k, |L i k| * (β * (|Y k j| + d k * (∑ t, |L t k * X t j|) + d k * η))) ≤
-      β * (Z + W + P * η) := by
+  have hbackmass
+      : (∑ k, |L i k| * (β * (|Y k j| + d k * (∑ t, |L t k * X t j|) + d k * η)))
+        ≤ β * (Z + W + P * η) := by
     calc
       _ = β
           * ((∑ k, |L i k * Y k j|)

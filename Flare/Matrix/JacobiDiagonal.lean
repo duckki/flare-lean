@@ -73,7 +73,7 @@ theorem pivot_parameter_relative (a b d : Float)
     norm_num [u] at hde'
     nlinarith only [h, hde', abs_nonneg (value b)]
   have hdpos : 0 < |value (2.0 * b)| := hp.trans_le hdl
-  have hquot : |value (d - a) / value (2.0 * b)| ≤ (2 : ℝ)^(54 : Int) := by
+  have hquot : |value (d - a) / value (2.0 * b)| ≤ (2 : ℝ) ^ (54 : Int) := by
     rw [abs_div]
     apply (div_le_iff₀ hdpos).mpr
     calc

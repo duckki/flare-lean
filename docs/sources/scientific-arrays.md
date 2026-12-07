@@ -58,7 +58,8 @@ analysis cases without source-program certificates.
 
 ## Implementation and runtime boundary
 
-Selected NumPy operations were inspected in the pinned **2.4.0** implementation:
+The following source links identify the NumPy implementation inspected when
+defining the profile's admitted operations:
 
 - [Real double arithmetic ufunc loops](https://github.com/numpy/numpy/blob/v2.4.0/numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src): separate add/subtract/multiply/divide inner operations, with scalar/SIMD dispatch. Reduction paths differ and are excluded.
 - [Double scalar arithmetic](https://github.com/numpy/numpy/blob/v2.4.0/numpy/_core/src/umath/scalarmath.c.src) for indexed loop operands, separate from the eager array ufunc route.
@@ -94,7 +95,7 @@ The maintained smoke/scale suite certifies and cold-replays two/eight-channel
 calibration and the dense update. macOS ARM64 also exercises the original Julia
 API and freshly extracted Rust port. Ubuntu ARM64 separately exercises NumPy
 certification/replay and NumPy-to-Rust delivery with fresh extraction. The Linux
-run reused an existing Lean/Aeneas installation and installed the pinned NumPy
+run reused an existing Lean/Aeneas installation and installed the recorded NumPy
 runtime; it is not a new clean-machine bootstrap claim. Both routes preserve the
 same source, reference, budgets and typed root checks.
 

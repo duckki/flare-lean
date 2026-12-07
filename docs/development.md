@@ -50,7 +50,7 @@ sources are built locally; cache misses for these downstream roots are expected.
 
 ### Formatting
 
-[leanfmt](https://github.com/duckki/leanfmt/tree/v0.4.6) is pinned to **v0.4.6**.
+[leanfmt](https://github.com/duckki/leanfmt) formats the project's Lean sources.
 Use a **100-column** width, matching Mathlib's line-length convention:
 
 ```sh
@@ -245,11 +245,18 @@ region overlap, resealed VCs, weakened roots and a changed Rust port. The actual
 C functions run at O0/O2 and with ASan/UBSan. See the [C guide](sources/c-verification.md)
 for supported syntax, typed-cell assumptions and optional task export.
 
+## Python runtime compatibility
+
+The numerical math and mixed-storage profiles admit CPython based on the
+required primitives and runtime probes, without a version allowlist. CI runs the
+full suite with CPython 3.14 and admission tests with 3.15. CPython 3.13 is also
+supported. Use a NumPy build compatible with the selected interpreter. Both
+NumPy profiles record the loaded version and library hashes for each run.
+
 ## Scientific collection regression checks
 
-Install NumPy 2.4.0 in the compatible Python environment or shared user cache;
-see [tool setup](../skills/verify-numerics/references/tool-setup.md#numpy-and-julia-runtimes).
-The NumPy route needs Python 3.11+. CI installs the pinned runtime before checks.
+Install NumPy in the compatible Python environment or shared user cache.
+See [tool setup](../skills/verify-numerics/references/tool-setup.md#numpy-and-julia-runtimes).
 The Julia 1.11.7 and retained Rust cases use optional local tool selectors.
 
 ```sh
@@ -284,7 +291,7 @@ See [proof evidence](integration/proof-evidence.md) for the supported vocabulary
 
 ## Explicit FMA regression checks
 
-Use CPython 3.13/3.14 with `math.fma`; CI selects 3.14. The
+Use CPython with `math.fma`. The
 [explicit-FMA profile](arithmetic/explicit-fma.md) uses the standard library and Lean, with
 no additional analyzer. After the library build finishes, run:
 
@@ -304,7 +311,7 @@ ties and overflow cancellation in the kernel.
 
 ## Square-root regression checks
 
-The [square-root profile](arithmetic/square-root.md) needs CPython 3.13/3.14 and no external
+The [square-root profile](arithmetic/square-root.md) needs CPython and no external
 analyzer. After the library build finishes, run:
 
 ```sh
@@ -322,8 +329,8 @@ platform/library identities, zero/subnormal domains and producer/runtime-free re
 
 ## Mixed-storage regression checks
 
-The [mixed-storage profile](arithmetic/mixed-precision.md) uses CPython 3.13/3.14 and NumPy
-2.4.0. After the library build finishes, run:
+The [mixed-storage profile](arithmetic/mixed-precision.md) uses CPython and
+NumPy. After the library build finishes, run:
 
 ```sh
 FLARE_NUMERICS_INTEGRATION=1 python3 -m unittest discover -s provider/tests -t provider -p 'test_numerics_mixed.py'

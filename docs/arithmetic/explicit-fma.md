@@ -11,7 +11,7 @@ available. Their source selectors and runtime contracts remain separate.
 
 ## Select the profile
 
-Use CPython 3.13 or 3.14 with `math.fma`. Select `python_math: true` in a numerical
+Use CPython with `math.fma`. Select `python_math: true` in a numerical
 request, or pass `--python-math` to `inspect`:
 
 ```sh

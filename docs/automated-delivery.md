@@ -9,8 +9,9 @@ or a saved success verdict cannot replace the final Lean root and axiom audit.
 A skill-only installation needs a matching complete provider checkout or supplied
 source bundle. `scripts/bootstrap_numerics.py` checks the skill hash when `--skill`
 is supplied, pins Elan release assets and their published digests, installs the
-provider's Lean version, and builds FLARE. It can obtain pinned NumPy/pycparser
-wheels checked against official PyPI digests. Python, curl, Git, Make and a C/C++
+provider's Lean version, and builds FLARE. It can obtain a compatible NumPy wheel
+and a pinned pycparser wheel, both checked against official PyPI digests. Python,
+curl, Git, Make and a C/C++
 compiler are base-OS prerequisites; the script does not install OS packages.
 
 After agreeing artifact locations, choose a shared user tool pool outside both

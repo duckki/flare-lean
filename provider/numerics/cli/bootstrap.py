@@ -76,13 +76,17 @@ def bootstrap(provider,tools,output,packages=(),timeout=1800,require_clean=False
         toolchain=(provider/'lean-toolchain').read_text().strip()
         runner.run('lean-install',['elan','toolchain','install',toolchain],cwd=provider,env=environment,phase='setup')
         for package in packages:
-            version=recipe['packages'][package];destination=tools/(package+'-'+version)
-            if destination.exists():raise ValueError('Package destination exists; preserve it and choose a new tool pool')
+            pin = recipe['packages'][package]
+            requirement = package + '==' + pin if pin else package
             downloads=output/(package+'-downloads');downloads.mkdir()
             runner.run(package+'-download',[sys.executable,'-m','pip','download','--no-deps','--only-binary=:all:',
-                '--dest',downloads,package+'=='+version],phase='setup')
+                '--dest',downloads,requirement],phase='setup')
             wheels=list(downloads.glob('*.whl'))
-            if len(wheels)!=1:raise ValueError('Expected one pinned '+package+' wheel')
+            if len(wheels)!=1:raise ValueError('Expected one '+package+' wheel')
+            # Wheel filenames start with the normalized distribution and version.
+            version = pin or wheels[0].name.split('-', 2)[1]
+            destination = tools / (package + '-' + version)
+            if destination.exists():raise ValueError('Package destination exists; preserve it and choose a new tool pool')
             metadata=output/(package+'-pypi.json')
             runner.run(package+'-metadata',['curl','--fail','--location','https://pypi.org/pypi/'+package+'/'+version+'/json',
                 '--output',metadata],phase='setup')

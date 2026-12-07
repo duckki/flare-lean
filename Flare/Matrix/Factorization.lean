@@ -47,7 +47,7 @@ lemma gram_term (L D : Int) (l d r : Float)
     rw [power_sub] at hm
     norm_num only [zpow_ofNat, pow_succ, pow_zero] at hm
     nlinarith [hm.2, zpow_pos (by norm_num : (0 : ℝ) < 2) (L + D)]
-  have hsecond : |value (l * d) * value r| ≤ (2 : ℝ)^(2 * L + D + 1) := by
+  have hsecond : |value (l * d) * value r| ≤ (2 : ℝ) ^ (2 * L + D + 1) := by
     rw [abs_mul]
     calc
       _ ≤ (2 * (2 : ℝ) ^ (L + D)) * (2 : ℝ) ^ L :=
@@ -60,8 +60,8 @@ lemma gram_term (L D : Int) (l d r : Float)
       _ = _ := by rw [← zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]; congr 1; omega
   have hm' := mul_error (l * d) r (2 * L + D + 1) hm.1 hr (by omega) (by omega) hsecond
   refine ⟨hm.1, hm'.1, ?_⟩
-  have hprop : |value (l * d) * value r - value l * value d * value r| ≤
-      (2 : ℝ)^(2 * L + D - 52) := by
+  have hprop
+      : |value (l * d) * value r - value l * value d * value r| ≤ (2 : ℝ) ^ (2 * L + D - 52) := by
     rw [← sub_mul, abs_mul]
     calc
       _ ≤ (2 : ℝ) ^ (L + D - 52) * (2 : ℝ) ^ L :=
@@ -101,16 +101,17 @@ lemma gram_term_relative (l d r : Float)
     norm_num only [show (2 : ℝ)^(-53 : Int) = 1 / 9007199254740992 by norm_num] at he
     norm_num only [show (2 : ℝ)^(18 : Int) = 262144 by norm_num] at hab
     norm_num; linarith
-  have hsecond : |value (l * d) * value r| ≤ (2 : ℝ)^(26 : Int) := by
+  have hsecond : |value (l * d) * value r| ≤ (2 : ℝ) ^ (26 : Int) := by
     rw [abs_mul]
     calc
       _ ≤ (2 : ℝ) ^ (19 : Int) * 128 := mul_le_mul hfirst hrb (abs_nonneg _) (by positivity)
       _ = _ := by norm_num
   have hm' := Flare.Binary64.Nearest.mul_error_nearest (l * d) r hm.1 hr
     (hsecond.trans (zpow_le_zpow_right₀ (by norm_num) (by norm_num)))
-  have hprop : |value (l * d) * value r - value l * value d * value r| ≤
-      (2 : ℝ)^(-53 : Int) * |value l * value d * value r| +
-        128 * (2 : ℝ)^(-53 : Int) * η := by
+  have hprop
+      : |value (l * d) * value r - value l * value d * value r|
+        ≤ (2 : ℝ) ^ (-53 : Int) * |value l * value d * value r|
+          + 128 * (2 : ℝ) ^ (-53 : Int) * η := by
     rw [← sub_mul, abs_mul]
     calc
       _ ≤ ((2 : ℝ) ^ (-53 : Int) * (|value l * value d| + η)) * |value r| :=
@@ -150,7 +151,7 @@ lemma gram_step (L D : Int) (k : Nat) (l d r s : Float) (exact : ℝ)
   have hp : 0 < (2 : ℝ)^E := zpow_pos (by norm_num) _
   have hk' : (k : ℝ) ≤ 11 := by exact_mod_cast hk
   have ht := gram_term L D l d r hL hD hE hl hd hr hlb hdb hrb
-  have hreal : |value l * value d * value r| ≤ (2 : ℝ)^E := by
+  have hreal : |value l * value d * value r| ≤ (2 : ℝ) ^ E := by
     rw [abs_mul, abs_mul]
     calc
       _ ≤ ((2 : ℝ) ^ L * (2 : ℝ) ^ D) * (2 : ℝ) ^ L :=
@@ -249,7 +250,7 @@ lemma gram_step_relative (k : Nat) (l d r s : Float) (exact mass : ℝ)
     change _ ≤ _ + t at h
     norm_num only [show (2 : ℝ)^(-53 : Int) = 1 / 9007199254740992 by norm_num] at hte
     nlinarith
-  have hlim : |value s - value ((l * d) * r)| ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : |value s - value ((l * d) * r)| ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ |value s| + |value ((l * d) * r)| := abs_sub _ _
       _ ≤ 4 * (mass + t) := by linarith
@@ -301,7 +302,7 @@ lemma gram_quotient_backward (k : Nat) (r d : Float) (exact mass : ℝ)
   have hrb : |value r| ≤ 2 * mass := by
     norm_num only [show (2 : ℝ)^(-53 : Int) = 1 / 9007199254740992 by norm_num] at herr
     nlinarith
-  have hq : |value r / value d| ≤ (2 : ℝ)^(1000 : Int) := by
+  have hq : |value r / value d| ≤ (2 : ℝ) ^ (1000 : Int) := by
     rw [abs_div, abs_of_pos hdk]
     calc
       _ ≤ 65536 := (div_le_iff₀ hdk).mpr (by linarith)
@@ -411,8 +412,9 @@ private lemma gramPrefix_bound (n k : Nat) (lower diagonal : Array Float)
     (hd : ∀ t, t < k → |value (diagonal.getD t 0.0)| ≤ (2 : ℝ) ^ D)
     (hr : ∀ t, t < k → |value (entry n lower j t)| ≤ (2 : ℝ) ^ L)
     : |gramPrefix n k lower diagonal initial i j| ≤ (k + 1 : Nat) * (2 : ℝ) ^ (2 * L + D) := by
-  have hterm (t : Nat) (ht : t < k) : |value (entry n lower i t) * value (diagonal.getD t 0.0) *
-      value (entry n lower j t)| ≤ (2 : ℝ)^(2 * L + D) := by
+  have hterm (t : Nat) (ht : t < k)
+      : |value (entry n lower i t) * value (diagonal.getD t 0.0) * value (entry n lower j t)|
+        ≤ (2 : ℝ) ^ (2 * L + D) := by
     rw [abs_mul, abs_mul]
     calc
       _ ≤ ((2 : ℝ) ^ L * (2 : ℝ) ^ D) * (2 : ℝ) ^ L :=

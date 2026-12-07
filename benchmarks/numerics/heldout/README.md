@@ -24,7 +24,7 @@ not a prerequisite for reproduction. No authored application proofs or source,
 reference, domain or budget edits were needed. Provider extensions are assistance;
 these are now regression cases, not new held-out evaluations on every run.
 
-From a built provider with NumPy 2.4.0 and pycparser 3.0:
+From a built provider with NumPy and pycparser 3.0:
 
 ```sh
 python3 scripts/release_numerics.py --out .cache/numerics-generated/release

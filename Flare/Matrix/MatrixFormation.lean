@@ -22,7 +22,7 @@ lemma combine_step (a b s : Float) (M : ℝ)
       ∧ (a + s * b).isFinite = true
       ∧ |value (a + s * b) - (value a + value s * value b)| ≤ (2 : ℝ) ^ (-48 : Int) * M := by
   have hM0 : 0 ≤ M := (add_nonneg (abs_nonneg _) (abs_nonneg _)).trans hmass
-  have hlim : 3 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : 3 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * M := by linarith only [hM0]
       _ ≤ 4 * (2 : ℝ) ^ (990 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)

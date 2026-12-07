@@ -104,6 +104,8 @@ class ScientificLeanTests(unittest.TestCase):
         self.parent=ROOT/'.cache/numerics-generated';self.parent.mkdir(parents=True,exist_ok=True)
 
     def test_numpy_calibration_and_dense_source_certify_and_cold_replay_without_numpy(self):
+        from numerics.runtimes.scientific import numpy
+        numpy_version = numpy().__version__
         with tempfile.TemporaryDirectory(prefix='scientific-',dir=self.parent) as directory:
             root=Path(directory)
             for name in ['calibration_python','dense_update']:
@@ -111,7 +113,7 @@ class ScientificLeanTests(unittest.TestCase):
                 self.assertEqual(result['status'],'certified',result.get('error'))
                 self.assertTrue(result['diagnostics']['source_IR_word_agreement'])
                 runtime=json.loads((run/'source-runtime.json').read_text())
-                self.assertEqual(runtime['libraries'][0]['version'],'2.4.0')
+                self.assertEqual(runtime['libraries'][0]['version'], numpy_version)
                 with patch.object(Session,'execute',side_effect=AssertionError('producer called')), \
                      patch('numerics.runtimes.source.admit_runtime',side_effect=AssertionError('runtime called')), \
                      patch('numerics.runtimes.scientific.numpy',side_effect=AssertionError('NumPy called')):

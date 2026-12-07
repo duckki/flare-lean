@@ -192,7 +192,7 @@ theorem trajectory_norm_bound (n : Nat) (a v : Array Float) (hn : n ≤ 18)
   have hn' : (n : ℝ) ≤ 18 := by exact_mod_cast hn
   have hkN : k ≤ 10368 := by nlinarith only [hk, hn]
   have hk' : (k : ℝ) ≤ 10368 := by exact_mod_cast hkN
-  have he : (k : ℝ) * (n * (2 : ℝ)^(-33 : Int)) ≤ (1 / 40000 : ℝ) := by
+  have he : (k : ℝ) * (n * (2 : ℝ) ^ (-33 : Int)) ≤ (1 / 40000 : ℝ) := by
     calc
       _ ≤ 10368 * (18 * (2 : ℝ) ^ (-33 : Int)) := by gcongr
       _ ≤ _ := by norm_num
@@ -209,7 +209,7 @@ theorem trajectory_pivot_sum_relative_squared (n : Nat) (a v : Array Float) (hn 
   have hkN : k ≤ 10368 := by nlinarith only [hk, hn]
   have hk' : (k : ℝ) ≤ 10368 := by exact_mod_cast hkN
   have henergy := (offEnergy_le_energy (matrix n n a)).trans (energy_le_norm (matrix n n a))
-  have hround : (k : ℝ) * (2 : ℝ)^(-36 : Int) * 1024 ≤ ‖matrix n n a‖^2 := by
+  have hround : (k : ℝ) * (2 : ℝ) ^ (-36 : Int) * 1024 ≤ ‖matrix n n a‖ ^ 2 := by
     calc
       _ ≤ 10368 * (2 : ℝ) ^ (-36 : Int) * 1024 := by gcongr
       _ ≤ 1 / 4 := by norm_num
@@ -270,8 +270,9 @@ private theorem trajectory_uniform_error_of_bounds (n : Nat) (a v : Array Float)
         ∧ ‖matrix n n (trajectory n a v k).1 - W.transpose * matrix n n a * W‖ ≤ ε * ‖matrix n n a‖
         ∧ ‖matrix n n (trajectory n a v k).2 - W‖ ≤ k * (97 * (2 : ℝ) ^ (-53 : Int)) := by
   obtain ⟨W, hW, hA, hV'⟩ := trajectory_backward_error n a v (by omega) h hV k hk
-  have hsum : (∑ i ∈ Finset.range k, ‖matrix n n (trajectory n a v i).1‖) ≤
-      K * ((1001 / 1000 : ℝ) * ‖matrix n n a‖) := by
+  have hsum
+      : (∑ i ∈ Finset.range k, ‖matrix n n (trajectory n a v i).1‖)
+        ≤ K * ((1001 / 1000 : ℝ) * ‖matrix n n a‖) := by
     calc
       _ ≤ ∑ _i ∈ Finset.range k, (1001 / 1000 : ℝ) * ‖matrix n n a‖ :=
         Finset.sum_le_sum
@@ -286,8 +287,9 @@ private theorem trajectory_uniform_error_of_bounds (n : Nat) (a v : Array Float)
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hK (by positivity)) (by
       positivity)).trans
       (hsmall.trans hfloor)
-  have hround : (k : ℝ) * (64 * n + 13) * (2 : ℝ)^(-53 : Int) * (2 : ℝ)^(-1022 : Int) ≤
-      (2 : ℝ)^(-53 : Int) * ‖matrix n n a‖ := by
+  have hround
+      : (k : ℝ) * (64 * n + 13) * (2 : ℝ) ^ (-53 : Int) * (2 : ℝ) ^ (-1022 : Int)
+        ≤ (2 : ℝ) ^ (-53 : Int) * ‖matrix n n a‖ := by
     have he := mul_le_mul_of_nonneg_left hsmall' (show 0 ≤ (2 : ℝ)^(-53 : Int) by positivity)
     calc
       _ = (2 : ℝ) ^ (-53 : Int) * ((k : ℝ) * (64 * n + 13) * (2 : ℝ) ^ (-1022 : Int)) := by ring

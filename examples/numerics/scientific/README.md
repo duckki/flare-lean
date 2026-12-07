@@ -41,7 +41,7 @@ graphs remain separate analysis probes.
 
 ## Reproduce
 
-After obtaining the pinned NumPy/runtime tools and building the provider:
+After obtaining the runtime tools and building the provider:
 
 ```sh
 python3 scripts/benchmark_numerics.py --case numpy_calibration \

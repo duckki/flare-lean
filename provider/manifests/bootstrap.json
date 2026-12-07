@@ -10,5 +10,5 @@
       "Darwin-x86_64": ["elan-x86_64-apple-darwin.tar.gz", "8a340b309d8ed2e96f930761fa223b3af57a38f5d253b53ac90293c9516f8cd4"]
     }
   },
-  "packages": {"numpy": "2.4.0", "pycparser": "3.0"}
+  "packages": {"numpy": null, "pycparser": "3.0"}
 }

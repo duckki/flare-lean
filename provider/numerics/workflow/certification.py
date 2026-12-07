@@ -455,7 +455,7 @@ def certify(request_path, output):
     if program.precision:
         result['scope']='Restricted scalar Python binary64 computation with explicit binary32 storage round trips and an independent exact-real reference.'
         result['arithmetic_profile']=program.precision
-        result['assumptions'][1]='NumPy 2.4.0 float32 narrowing implements nearest/even binary32 with gradual subnormals, followed by exact promotion to a Python binary64 float. Ordinary arithmetic remains separate nearest/even binary64. Source mapping, NumPy, CPython, compiler and hardware fidelity remain trusted.'
+        result['assumptions'][1]='The selected NumPy float32 narrowing implements nearest/even binary32 with gradual subnormals, followed by exact promotion to a Python binary64 float. Ordinary arithmetic remains separate nearest/even binary64. Source mapping, NumPy, CPython, compiler and hardware fidelity remain trusted.'
     if program.selection:
         result['source_selection']=program.selection
         result['assumptions'].append(program.selection['qualification'])

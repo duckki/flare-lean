@@ -107,8 +107,9 @@ private theorem round_eq_firstRounded (w : Width) (s : Sign) (m : Nat) (e : Int)
   dsimp only
   have hshift := target_shift_bounds w m e
   dsimp only at hshift
-  have hf : (shiftToTargetExponent w.spec m e a).1.mantissa =
-      m / 2^((w.spec.targetExponent (totalExponent m e) - e).toNat) := by
+  have hf
+      : (shiftToTargetExponent w.spec m e a).1.mantissa
+        = m / 2 ^ ((w.spec.targetExponent (totalExponent m e) - e).toNat) := by
     simp [shiftToTargetExponent, shiftToExponent, shift_mantissa,
       ExtendedMantissa.ofMantissaAndAccuracy]
     cases a with
@@ -315,8 +316,9 @@ theorem round_direct_error (w : Width) (s : Sign) (m : Nat) (e N : Int)
   refine ⟨q, ?_, ?_⟩
   · simpa only [round, decreaseExponent] using hq
   · have hvalue := decrease_preserves_value m k e
-    have hs : (s.apply ((m <<< k : Nat) : Int) : Rat) * (2 : Rat)^(e - (k : Int)) =
-        (s.apply (m : Int) : Rat) * (2 : Rat)^e := by
+    have hs
+        : (s.apply ((m <<< k : Nat) : Int) : Rat) * (2 : Rat) ^ (e - (k : Int))
+          = (s.apply (m : Int) : Rat) * (2 : Rat) ^ e := by
       cases s with
       | positive => simpa only [Sign.apply, Int.cast_natCast] using hvalue
       | negative =>

@@ -6,7 +6,8 @@ ordinary arithmetic and returned values remain binary64. A pair narrows to
 binary32 nearest/even with gradual subnormals and promotes exactly back to
 binary64. It may appear before or after arithmetic, including through helpers.
 
-Use CPython 3.13/3.14 and NumPy 2.4.0. Obtain missing compatible tools in the shared
+Use CPython and NumPy.
+Obtain missing compatible tools in the shared
 pool using [tool-setup.md](tool-setup.md), preserving application configuration.
 Run `inspect --python-mixed` and retain original domains, units, budgets and an
 independent exact reference on the original inputs. Do not reset that reference

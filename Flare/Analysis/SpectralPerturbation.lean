@@ -25,7 +25,7 @@ theorem norm_le_entries {n : Nat} (E : Matrix (Fin n) (Fin n) ℝ) (ε : ℝ)
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
   intro x
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity)).mp
-  have hrow (i : Fin n) : ∑ j, (E i j)^2 ≤ n * ε^2 := by
+  have hrow (i : Fin n) : ∑ j, (E i j) ^ 2 ≤ n * ε ^ 2 := by
     calc
       _ ≤ ∑ _j : Fin n, ε ^ 2 :=
         Finset.sum_le_sum

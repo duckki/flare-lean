@@ -13,7 +13,7 @@ use the original inputs; storage never resets accumulated error.
 | `calibrate_tight.json` | Same calibration/domain, unchanged `1e-12` requirement | `budget_not_met` |
 
 A checked allowance above budget is not a counterexample. The profile uses
-CPython 3.13/3.14 and NumPy 2.4.0, whose runtime correspondence remains explicit.
+CPython and NumPy, whose runtime correspondence remains explicit.
 It does not admit binary32 arithmetic or arbitrary mixed dtype promotions.
 
 ```sh

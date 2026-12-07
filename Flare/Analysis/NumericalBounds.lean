@@ -69,7 +69,7 @@ lemma quadratic_perturbation_bound {n : Nat} (E : Matrix (Fin n) (Fin n) ℝ)
     simp only [abs_mul]
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (hE i j) (abs_nonneg _)) (abs_nonneg _)
-  have hsum : |x ⬝ᵥ E.mulVec x| ≤ ε * (∑ i, |x i|)^2 := by
+  have hsum : |x ⬝ᵥ E.mulVec x| ≤ ε * (∑ i, |x i|) ^ 2 := by
     rw [heq]
     calc
       _ ≤ ∑ i, |∑ j, x i * E i j * x j| := Finset.abs_sum_le_sum_abs _ _
@@ -264,7 +264,7 @@ theorem residual_entrywise_bound {n : Nat} (A : Matrix (Fin n) (Fin n) ℝ)
   have hmul : A.mulVec error = A.mulVec computed - rhs := by
     dsimp [error]
     rw [mulVec_sub, hexact]
-  have hr : ∑ i, (A.mulVec error i)^2 ≤ n * δ^2 := by
+  have hr : ∑ i, (A.mulVec error i) ^ 2 ≤ n * δ ^ 2 := by
     calc
       _ ≤ ∑ _i : Fin n, δ ^ 2 :=
         Finset.sum_le_sum

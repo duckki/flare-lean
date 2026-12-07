@@ -88,7 +88,7 @@ theorem difference_norm {n : Nat} (A B X Y : Matrix (Fin n) (Fin n) ℝ) (L M ε
     exact ((norm_mul_le _ _).trans (mul_le_mul hM hM (norm_nonneg _) hM0)).trans_eq (by ring)
   have hXX : ‖X * X‖ ≤ L^2 := by
     exact ((norm_mul_le _ _).trans (mul_le_mul hL hL (norm_nonneg _) hL0)).trans_eq (by ring)
-  have h2 : ‖(Y * Y) * (B - A) * (1 - A * X)‖ ≤ M^2 * ε := by
+  have h2 : ‖(Y * Y) * (B - A) * (1 - A * X)‖ ≤ M ^ 2 * ε := by
     calc
       _ ≤ ‖(Y * Y) * (B - A)‖ * ‖1 - A * X‖ := norm_mul_le _ _
       _ ≤ (M ^ 2 * ε) * 1 :=
@@ -96,7 +96,7 @@ theorem difference_norm {n : Nat} (A B X Y : Matrix (Fin n) (Fin n) ℝ) (L M ε
           ((norm_mul_le _ _).trans (mul_le_mul hYY he (norm_nonneg _) (sq_nonneg M))) hPX
           (norm_nonneg _) (by positivity)
       _ = _ := mul_one _
-  have h3 : ‖(1 - Y * B) * (B - A) * (X * X)‖ ≤ ε * L^2 := by
+  have h3 : ‖(1 - Y * B) * (B - A) * (X * X)‖ ≤ ε * L ^ 2 := by
     calc
       _ ≤ ‖(1 - Y * B) * (B - A)‖ * ‖X * X‖ := norm_mul_le _ _
       _ ≤ (1 * ε) * L ^ 2 :=

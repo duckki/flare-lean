@@ -2,7 +2,7 @@
 
 Select `python_math: true` for ordinary scalar Python functions with unshadowed
 `math.sqrt` calls and one unaliased `import math`. Explicit `math.fma` may compose
-with sqrt; ordinary operators keep separate rounding. Use CPython 3.13/3.14,
+with sqrt; ordinary operators keep separate rounding. Use CPython,
 `lean-flare` and Lean delivery. Obtain a missing compatible interpreter in the
 shared tool pool using [tool-setup.md](tool-setup.md); preserve the application's
 runtime configuration.

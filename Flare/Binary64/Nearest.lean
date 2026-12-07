@@ -316,8 +316,9 @@ theorem finite_div_nearest (s : Sign) (m n : Nat) (e f : Int) (hm : 0 < m) (hn :
       omega
     simp only [divCore, heq]
     rfl
-  have hscale : ((shifted : Rat) / (n : Rat)) * (2 : Rat)^t =
-      (m : Rat) * (2 : Rat)^e / ((n : Rat) * (2 : Rat)^f) := by
+  have hscale
+      : ((shifted : Rat) / (n : Rat)) * (2 : Rat) ^ t
+        = (m : Rat) * (2 : Rat) ^ e / ((n : Rat) * (2 : Rat) ^ f) := by
     have h := Flare.Binary64.Model.Rounding.decrease_preserves_value m (e - f - t).toNat (e - f)
     have ht : e - f - ((e - f - t).toNat : Int) = t := by dsimp only [t]; omega
     rw [ht, zpow_sub₀ (by norm_num : (2 : Rat) ≠ 0)] at h

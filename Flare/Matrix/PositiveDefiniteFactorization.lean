@@ -491,8 +491,8 @@ theorem factor_backward_error (n : Nat) (a : Array Float) (f : Factor) (M : ℝ)
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     dsimp [mass]
     linarith only [ha i j, hsum i j]
-  have hschur (i j : Fin n) : |Factorization.schurResidual n j.val a f.lower f.diagonal i j| ≤ mass
-    := by
+  have hschur (i j : Fin n)
+      : |Factorization.schurResidual n j.val a f.lower f.diagonal i j| ≤ mass := by
     dsimp [Factorization.schurResidual]
     calc
       _ ≤ |value (entry n a i.val j.val)|

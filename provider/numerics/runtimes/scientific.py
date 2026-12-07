@@ -1,5 +1,6 @@
 """Actual NumPy/Julia collection execution and versioned runtime identities."""
 import importlib
+import importlib.machinery
 import os
 import re
 from pathlib import Path
@@ -9,17 +10,35 @@ from numerics.integrations.registry import ToolError
 from numerics.frontends.scientific import count
 
 
+def cached_numpy_directory(cache):
+    candidates = [cache / 'numpy', *sorted(cache.glob('numpy-*'), reverse=True)]
+    for directory in candidates:
+        if any((directory / 'numpy' / core / ('_multiarray_umath' + suffix)).is_file()
+               for core in ('_core', 'core') for suffix in importlib.machinery.EXTENSION_SUFFIXES):
+            return directory
+
+
 def numpy():
-    try:module=importlib.import_module('numpy')
-    except ImportError:
-        cache=Path.home()/'Library/Caches/flare' if sys.platform=='darwin' else Path(os.environ.get('XDG_CACHE_HOME',Path.home()/'.cache'))/'flare'
-        directory=Path(os.environ.get('FLARE_NUMPY',cache/'numpy-2.4.0'))
-        if not (directory/'numpy').is_dir():raise ToolError('missing_tool','NumPy source diagnostics need numpy==2.4.0 in Python or '+str(directory))
-        sys.path.insert(0,str(directory))
-        try:module=importlib.import_module('numpy')
-        except ImportError as error:raise ToolError('missing_tool','Cannot load the selected NumPy binary for this Python/platform: '+str(error)) from error
-    if module.__version__!='2.4.0':raise ToolError('unsupported_tool_version','Scientific NumPy profile requires 2.4.0; run in a compatible isolated Python environment')
-    return module
+    try:
+        return importlib.import_module('numpy')
+    except ModuleNotFoundError as error:
+        if error.name != 'numpy':
+            raise ToolError('missing_tool', f'Cannot load the installed NumPy: {error}') from error
+    except ImportError as error:
+        raise ToolError('missing_tool', f'Cannot load the installed NumPy: {error}') from error
+
+    cache = (Path.home() / 'Library/Caches/flare' if sys.platform == 'darwin' else
+             Path(os.environ.get('XDG_CACHE_HOME', Path.home() / '.cache')) / 'flare')
+    selected = os.environ.get('FLARE_NUMPY')
+    directory = Path(selected) if selected else cached_numpy_directory(cache)
+    if directory is None or not (directory / 'numpy').is_dir():
+        raise ToolError('missing_tool', 'Install NumPy for this Python or set FLARE_NUMPY to a compatible installation')
+    sys.path.insert(0, str(directory))
+    try:
+        return importlib.import_module('numpy')
+    except ImportError as error:
+        sys.path.remove(str(directory))
+        raise ToolError('missing_tool', f'Cannot load NumPy from {directory}: {error}') from error
 
 
 def admit(program,runtime):
@@ -32,12 +51,13 @@ def admit(program,runtime):
         if np.multiply(tiny,1.0)[0]!=tiny[0] or np.add(np.float64(1.0),2.0**-53)!=1.0:
             raise ToolError('unsupported_arithmetic','NumPy nearest/subnormal preflight failed')
     root=Path(np.__file__).parent
-    files=[root/'__init__.py',root/'_core/numeric.py',*root.rglob('*.so'),*root.rglob('*.pyd')]
+    files=[root/'__init__.py',*root.glob('*core/numeric.py'),*root.rglob('*.so'),*root.rglob('*.pyd')]
     libs=root.parent/'numpy.libs'
     if libs.exists():files += [p for p in libs.rglob('*') if p.is_file()]
     runtime['libraries']=[{'name':'numpy','version':np.__version__,'files':{str(p):sha(p) for p in sorted(set(files))}}]
     runtime['floating_error_policy']='Nontrapping; diagnostics use numpy.errstate(all=ignore). Status flags and warning/exception policy are outside the numerical theorem.'
-    runtime['qualification']='Pinned ordinary native-endian float64 NumPy ndarray operations. Selected ufunc/indexing implementation, source mapping and compiler/hardware fidelity remain trusted; Lean proves the collection model and numerical root.'
+    runtime['qualification']='Ordinary native-endian float64 NumPy ndarray operations. Selected ufunc/indexing implementation, source mapping and compiler/hardware fidelity remain trusted; Lean proves the collection model and numerical root.'
+    return np
 
 
 def python_results(program,source,cases):

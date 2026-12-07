@@ -46,7 +46,7 @@ private lemma subtract_step (a b s : Float) (exact M : ℝ) (k : Nat)
     have hkm := mul_le_mul_of_nonneg_right hk' hM0
     norm_num at herr
     nlinarith
-  have hlim : 4 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : 4 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (990 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (992 : Int) := by
@@ -112,7 +112,7 @@ lemma subtract_mass_step (a b s : Float) (exact mass : ℝ) (k offset : Nat)
   have hot := mul_le_mul_of_nonneg_right hoff0 ht0
   change (2 : ℝ)^(20 : Int) * η ≤ mass at hη
   norm_num only [show (2 : ℝ)^(20 : Int) = 1048576 by norm_num] at hη
-  have hlim : 4 * (mass + t) ≤ (2 : ℝ)^(1000 : Int) := by
+  have hlim : 4 * (mass + t) ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (990 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (992 : Int) := by
@@ -554,7 +554,7 @@ theorem forward_accuracy (n columns : Nat) (B : Int) (f : Factor) (b : Array Flo
   let right := fun k => entry columns y k j
   let initial := entry columns b i j
   let M := |value initial| + productMass (List.range i) left right + (2 : ℝ)^(-1022 : Int)
-  have hterm : ∀ k ∈ List.range i, |value (left k) * value (right k)| ≤ (2 : ℝ)^(615 : Int) := by
+  have hterm : ∀ k ∈ List.range i, |value (left k) * value (right k)| ≤ (2 : ℝ) ^ (615 : Int) := by
     intro k hk
     have hk' := List.mem_range.mp hk
     have h1 := hlb i k hi hk'
@@ -568,7 +568,7 @@ theorem forward_accuracy (n columns : Nat) (B : Int) (f : Factor) (b : Array Flo
         rw [show (615 : Int) = 608 + 7 by omega, zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
         rw [show (2 : ℝ)^(7 : Int) = 128 by norm_num]
         ring
-  have hmass : productMass (List.range i) left right ≤ i * (2 : ℝ)^(615 : Int) := by
+  have hmass : productMass (List.range i) left right ≤ i * (2 : ℝ) ^ (615 : Int) := by
     unfold productMass
     calc
       _ ≤ ((List.range i).map (fun _ => (2 : ℝ) ^ (615 : Int))).sum := List.sum_le_sum hterm
@@ -577,7 +577,7 @@ theorem forward_accuracy (n columns : Nat) (B : Int) (f : Factor) (b : Array Flo
     (hbb i j hi hj).trans (zpow_le_zpow_right₀ (by norm_num) (by omega))
   have hη : (2 : ℝ)^(-1022 : Int) ≤ (2 : ℝ)^(615 : Int) :=
     zpow_le_zpow_right₀ (by norm_num) (by norm_num)
-  have hM : M ≤ (2 : ℝ)^(990 : Int) := by
+  have hM : M ≤ (2 : ℝ) ^ (990 : Int) := by
     have hi' : (i : ℝ) ≤ 12 := by exact_mod_cast (by omega : i ≤ 12)
     have hm := mul_le_mul_of_nonneg_right hi' (zpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) (615 : Int))
     calc
@@ -698,7 +698,7 @@ theorem divideSubtractProducts_accuracy (indices : List Nat) (left right : Nat �
     have ht := abs_sub_le (value (numerator / denominator)) (value numerator / value denominator) 0
     simp only [sub_zero] at ht
     linarith
-  have hM' : 2 * M ≤ (2 : ℝ)^(990 : Int) := by
+  have hM' : 2 * M ≤ (2 : ℝ) ^ (990 : Int) := by
     calc
       _ ≤ 2 * (2 : ℝ) ^ (980 : Int) := mul_le_mul_of_nonneg_left hM (by norm_num)
       _ = (2 : ℝ) ^ (981 : Int) := by
@@ -932,7 +932,7 @@ theorem backward_accuracy (n columns : Nat) (B : Int) (f : Factor) (y : Array Fl
   let M :=
     |value numerator / value denominator| + productMass indices left right + (2 : ℝ)^(-1022 : Int)
   have hdp : 0 < value denominator := by have := hdb i hi; dsimp [denominator]; linarith
-  have hterm : ∀ k ∈ indices, |value (left k) * value (right k)| ≤ (2 : ℝ)^(751 : Int) := by
+  have hterm : ∀ k ∈ indices, |value (left k) * value (right k)| ≤ (2 : ℝ) ^ (751 : Int) := by
     intro k hk
     obtain ⟨t, ht, hkt⟩ := List.mem_range'.mp hk
     have hki : i < k := by omega
@@ -948,14 +948,14 @@ theorem backward_accuracy (n columns : Nat) (B : Int) (f : Factor) (y : Array Fl
         rw [show (751 : Int) = 744 + 7 by omega, zpow_add₀ (by norm_num : (2 : ℝ) ≠ 0)]
         rw [show (2 : ℝ)^(7 : Int) = 128 by norm_num]
         ring
-  have hmass : productMass indices left right ≤ 12 * (2 : ℝ)^(751 : Int) := by
+  have hmass : productMass indices left right ≤ 12 * (2 : ℝ) ^ (751 : Int) := by
     have hlen : (indices.length : ℝ) ≤ 12 := by
       dsimp [indices]; simp only [List.length_range']; exact_mod_cast (by omega : n - (i + 1) ≤ 12)
     calc
       _ ≤ (indices.map (fun _ => (2 : ℝ) ^ (751 : Int))).sum := List.sum_le_sum hterm
       _ = indices.length * (2 : ℝ) ^ (751 : Int) := by simp
       _ ≤ _ := mul_le_mul_of_nonneg_right hlen (zpow_nonneg (by norm_num : (0 : ℝ) ≤ 2) _)
-  have hq : |value numerator / value denominator| ≤ (2 : ℝ)^(751 : Int) := by
+  have hq : |value numerator / value denominator| ≤ (2 : ℝ) ^ (751 : Int) := by
     have hy' := (hyb i j hi hj).trans
       (zpow_le_zpow_right₀ (by norm_num : (1 : ℝ) ≤ 2) (by omega : B + 96 ≤ 608))
     rw [abs_div, abs_of_pos hdp]
@@ -978,7 +978,7 @@ theorem backward_accuracy (n columns : Nat) (B : Int) (f : Factor) (y : Array Fl
       _ ≤ _ := zpow_le_zpow_right₀ (by norm_num) (by norm_num)
   have hη : (2 : ℝ)^(-1022 : Int) ≤ (2 : ℝ)^(751 : Int) :=
     zpow_le_zpow_right₀ (by norm_num) (by norm_num)
-  have hM : M ≤ (2 : ℝ)^(980 : Int) := by
+  have hM : M ≤ (2 : ℝ) ^ (980 : Int) := by
     calc
       M ≤ (2 : ℝ) ^ (751 : Int) + 12 * (2 : ℝ) ^ (751 : Int) + (2 : ℝ) ^ (751 : Int) :=
         add_le_add (add_le_add hq hmass) hη
@@ -1027,8 +1027,9 @@ private lemma row_mass_bound (indices : List Nat) (left right : Nat → Float) (
         + (indices.map (fun k => |value (left k) * value (right k)|)).sum
         + (2 : ℝ) ^ (20 : Int) * (2 : ℝ) ^ (-1022 : Int)
       ≤ (2 : ℝ) ^ (990 : Int) := by
-  have hsum : (indices.map (fun k => |value (left k) * value (right k)|)).sum ≤
-      32 * (2 : ℝ)^(900 : Int) := by
+  have hsum
+      : (indices.map (fun k => |value (left k) * value (right k)|)).sum
+        ≤ 32 * (2 : ℝ) ^ (900 : Int) := by
     have hn : (indices.length : ℝ) ≤ 32 := by exact_mod_cast hlen
     calc
       _ ≤ (indices.map (fun _ => (2 : ℝ) ^ (900 : Int))).sum := List.sum_le_sum ht
@@ -1137,7 +1138,7 @@ theorem backward_mass_accuracy (n columns : Nat) (B : Int) (f : Factor) (y : Arr
   let denominator := f.diagonal.getD i 0.0
   have hdp : 0 < value denominator := by have := hdb i hi; dsimp [denominator]; linarith
   have hlen : indices.length ≤ 32 := by dsimp [indices]; simp only [List.length_range']; omega
-  have hq : |value numerator / value denominator| ≤ (2 : ℝ)^(900 : Int) := by
+  have hq : |value numerator / value denominator| ≤ (2 : ℝ) ^ (900 : Int) := by
     have hy' : |value numerator| ≤ (2 : ℝ)^(800 : Int) := (hyb i j hi hj).trans
       (zpow_le_zpow_right₀ (by norm_num) (by omega))
     rw [abs_div, abs_of_pos hdp]

@@ -80,8 +80,7 @@ theorem pivot_residual_relative (a b d τ t u : ℝ)
     (hquad : |t ^ 2 + 2 * τ * t - 1| ≤ 110 * u)
     (hparam : |2 * b * τ - (d - a)| ≤ 32 * u * |d - a| + u * |b|)
     : |(d - a) * t| ≤ 2 * |b| ∧ |b * t ^ 2 + (d - a) * t - b| ≤ 256 * u * |b| := by
-  have hscaled : |(2 * b * τ - (d - a)) * t| ≤
-      32 * u * |(d - a) * t| + 2 * u * |b| := by
+  have hscaled : |(2 * b * τ - (d - a)) * t| ≤ 32 * u * |(d - a) * t| + 2 * u * |b| := by
     rw [abs_mul, abs_mul]
     calc
       _ ≤ (32 * u * |d - a| + u * |b|) * |t| :=

@@ -1,7 +1,7 @@
 # Explicit Python FMA
 
 Select `python_math: true` for ordinary scalar Python code containing unshadowed
-`math.fma(x,y,z)` calls and one unaliased `import math`. Use CPython 3.13/3.14,
+`math.fma(x,y,z)` calls and one unaliased `import math`. Use CPython,
 `lean-flare`, and Lean delivery. Run `inspect --python-math` before filling in
 original finite input ranges, independent exact specifications, units and budgets.
 If the current interpreter lacks this profile, obtain a compatible CPython in the

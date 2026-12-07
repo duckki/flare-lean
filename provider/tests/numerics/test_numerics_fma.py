@@ -18,7 +18,7 @@ from numerics.workflow.certification import ROOT, certify, prepare, replay_run, 
 
 
 SOURCE = 'import math\ndef f(x, y, z):\n    return math.fma(x,y,z)\n'
-HAS_RUNTIME = sys.implementation.name == 'cpython' and sys.version_info[:2] in ((3,13),(3,14)) and hasattr(math,'fma')
+HAS_RUNTIME = sys.implementation.name == 'cpython' and callable(getattr(math,'fma',None))
 EXAMPLES = ROOT/'examples/numerics/fma'
 
 
@@ -101,12 +101,9 @@ class ExplicitFmaTests(unittest.TestCase):
         self.assertGreater(results['separate_residual'],Q(1,10**23))
         self.assertLess(results['reciprocal_calibrate'],Q(1,10**13))
 
-    def test_missing_runtime_wrong_version_and_hidden_two_rounding_steps_are_distinct(self):
+    def test_missing_runtime_and_hidden_two_rounding_steps_are_distinct(self):
         with patch('platform.python_implementation',return_value='PyPy'):
             with self.assertRaisesRegex(ToolError,'CPython'):
-                admit_math({})
-        with patch('numerics.runtimes.source.sys.version_info',(3,12,0)):
-            with self.assertRaisesRegex(ToolError,'3.13 or 3.14'):
                 admit_math({})
         with patch.object(math,'fma',None,create=True):
             with self.assertRaisesRegex(ToolError,'no fma'):
@@ -115,7 +112,7 @@ class ExplicitFmaTests(unittest.TestCase):
             with self.assertRaisesRegex(ToolError,'preflight failed'):
                 admit_math({})
 
-    @unittest.skipUnless(HAS_RUNTIME,'Requires CPython 3.13/3.14 with math.fma')
+    @unittest.skipUnless(HAS_RUNTIME,'Requires CPython with math.fma')
     def test_actual_fma_and_separate_results_differ(self):
         program=parse('python',SOURCE,'f',python_math=True)
         x,y=1+2.0**-27,1-2.0**-27
@@ -127,7 +124,7 @@ class ExplicitFmaTests(unittest.TestCase):
 
 
 @unittest.skipUnless(os.environ.get('FLARE_NUMERICS_INTEGRATION')=='1' and HAS_RUNTIME,
-                     'Run make numerics-check with CPython 3.13/3.14')
+                     'Run make numerics-check with CPython and math.fma')
 class ExplicitFmaLeanTests(unittest.TestCase):
     def test_kernels_certify_and_replay_without_runtime_or_inference(self):
         with tempfile.TemporaryDirectory(prefix='fma-tests-',dir=ROOT/'.cache/numerics-generated') as directory:

@@ -23,7 +23,7 @@ from numerics.workflow.certification import ROOT, audit_run, certify, prepare, r
 SOURCE='import math\ndef f(x):\n    return math.sqrt(x)\n'
 PROFILE={'schema':'python-math-sqrt-v1','operations':['sqrt']}
 EXAMPLES=ROOT/'examples/numerics/sqrt'
-HAS_RUNTIME=sys.implementation.name=='cpython' and sys.version_info[:2] in ((3,13),(3,14))
+HAS_RUNTIME=sys.implementation.name=='cpython' and callable(getattr(math,'sqrt',None))
 
 
 class SqrtInferenceTests(unittest.TestCase):
@@ -125,13 +125,10 @@ class SqrtInferenceTests(unittest.TestCase):
         with patch.object(math,'sqrt',lambda x:x):
             with self.assertRaisesRegex(ToolError,'preflight failed'):
                 admit_math({},PROFILE)
-        with patch('numerics.runtimes.source.sys.version_info',(3,15,0)):
-            with self.assertRaisesRegex(ToolError,'3.13 or 3.14'):
-                admit_math({},PROFILE)
 
 
 @unittest.skipUnless(os.environ.get('FLARE_NUMERICS_INTEGRATION')=='1' and HAS_RUNTIME,
-                     'Run make numerics-check with CPython 3.13/3.14')
+                     'Run make numerics-check with CPython and math.sqrt')
 class SqrtLeanTests(unittest.TestCase):
     def request(self,root,name='standard_deviation',**updates):
         request,source,_,_=prepare(EXAMPLES/(name+'.json'))

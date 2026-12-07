@@ -144,8 +144,9 @@ theorem symmetric_pair_error {n : Nat} (A E : Matrix (Fin n) (Fin n) ℝ)
     rw [hzero i j hi'.1 hi'.2 hj'.1 hj'.2, zero_pow (by decide)]
   rw [hout]
   simp only [zero_pow (by decide : 2 ≠ 0), mul_zero, zero_add, add_zero]
-  have hpairSq : ∑ k ∈ outside p q, (E k p ^ 2 + E k q ^ 2) ≤
-      2 * ε^2 * ∑ k, (|A k p| + |A k q| + η)^2 := by
+  have hpairSq
+      : ∑ k ∈ outside p q, (E k p ^ 2 + E k q ^ 2)
+        ≤ 2 * ε ^ 2 * ∑ k, (|A k p| + |A k q| + η) ^ 2 := by
     calc
       _ ≤ ∑ k ∈ outside p q, 2 * ε ^ 2 * (|A k p| + |A k q| + η) ^ 2 := by
         apply Finset.sum_le_sum

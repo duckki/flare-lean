@@ -299,22 +299,22 @@ an implementation of the JSON numerical contract in ACSL.
 
 ## NumPy and Julia runtimes
 
-The closed scientific profile and mixed-storage profile pin NumPy **2.4.0**,
-which requires Python **3.11+**. Mixed storage additionally selects CPython
-**3.13/3.14**.
+The closed scientific and mixed-storage profiles use NumPy. Mixed storage
+requires CPython.
+See [runtime compatibility](../../../docs/development.md#python-runtime-compatibility)
+for tested Python versions.
 Replay needs no NumPy installation; obtain it for original-source diagnostics.
 Reuse a compatible environment first, otherwise announce the shared user-cache
 path and install a matching distribution for this Python/platform:
 
 ```sh
-python3 -m pip install --no-deps --target "$HOME/.cache/flare/numpy-2.4.0" numpy==2.4.0
+python3 -m pip install --only-binary=:all: --target "$HOME/.cache/flare/numpy" numpy
 ```
 
-On macOS use `$HOME/Library/Caches/flare/numpy-2.4.0`; Linux honors
-`XDG_CACHE_HOME`. `FLARE_NUMPY` can locate a cached distribution when NumPy is
-absent from the Python environment. An already imported incompatible NumPy
-requires a fresh compatible Python environment; do not mix extension builds or
-silently substitute another version. Follow NumPy's
+On macOS use `$HOME/Library/Caches/flare/numpy`. Linux honors `XDG_CACHE_HOME`.
+`FLARE_NUMPY` can select a cached installation when NumPy is absent from the
+Python environment. Use a separate directory or an isolated environment for
+each incompatible Python build. Follow NumPy's
 [installation guide](https://numpy.org/install/) for a missing interpreter or
 unavailable wheel, keeping setup outside the application checkout. Runtime
 admission records extension/shared-library hashes and checks nearest rounding

@@ -311,7 +311,7 @@ theorem energy_convergence (n : Nat) (E pivot : Nat → ℝ)
   change ρ ^ D ≤ 5 / 37 at hblock
   have hcontract (k : Nat) (hk : k < 32 * n * n) : E (k + 1) ≤ ρ * E k := by
     have hdom := hlargest k hk
-    have he : 2 / (D : ℝ) * E k ≤ 2 * (pivot k)^2 := by
+    have he : 2 / (D : ℝ) * E k ≤ 2 * (pivot k) ^ 2 := by
       change E k ≤ (D : ℝ) * (pivot k)^2 at hdom
       calc
         _ ≤ 2 / (D : ℝ) * ((D : ℝ) * (pivot k) ^ 2) :=
@@ -333,7 +333,7 @@ theorem energy_convergence (n : Nat) (E pivot : Nat → ℝ)
         apply h.trans_eq
         rw [pow_succ]
         ring
-  have hpow : ρ ^ (31 * n * n) ≤ (5 / 37 : ℝ)^32 := by
+  have hpow : ρ ^ (31 * n * n) ≤ (5 / 37 : ℝ) ^ 32 := by
     calc
       _ ≤ ρ ^ (32 * D) := pow_le_pow_of_le_one hρ hρ' hcount
       _ = (ρ ^ D) ^ 32 := by rw [mul_comm 32 D, pow_mul]
@@ -356,7 +356,7 @@ theorem energy_convergence (n : Nat) (E pivot : Nat → ℝ)
   have hNbound : (N : ℝ) ≤ 324 := by
     have : N ≤ 324 := by dsimp [N]; nlinarith
     exact_mod_cast this
-  have htail : ∀ k, k ≤ N → E (31 * N + k) ≤ E (31 * N) - (3 / 2 : ℝ) * k * δ^2 := by
+  have htail : ∀ k, k ≤ N → E (31 * N + k) ≤ E (31 * N) - (3 / 2 : ℝ) * k * δ ^ 2 := by
     intro k
     induction k with
     | zero => simp

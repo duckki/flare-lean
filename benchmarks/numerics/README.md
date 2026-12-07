@@ -38,8 +38,8 @@ evidence generator binds `source.py` to the selected original FilterPy file.
 | Mixed storage / calibration / residual / repeated storage | `certified` with selected NumPy | Binary32 nearest/even narrowing, exact binary64 promotion, incoming storage/computation error; tight budget returns `budget_not_met` |
 | Scalar covariance / cancellation witnesses | `counterexample` | Finite admissible input, actual output, independent exact reference and violated positivity/error requirement in one checked root; cold replay |
 | ROS positivity search | `counterexample` with selected CBMC | Strict-positivity witness proposed from the original header's scalar graph, checked in Lean and replayed without CBMC |
-| Square-root variance / norm / normalized residual / nested root | `certified` with CPython 3.13/3.14 | Correctly rounded primitive contract, checked radicand domains, endpoint proposals and incoming error; tight request returns `budget_not_met` |
-| Explicit FMA calibration / residual / dot product / reciprocal composition | `certified` with CPython 3.13/3.14 | One native rounding per FMA, incoming errors and independent exact reference; separate residual keeps its budget and returns `budget_not_met` |
+| Square-root variance / norm / normalized residual / nested root | `certified` with CPython | Correctly rounded primitive contract, checked radicand domains, endpoint proposals and incoming error; tight request returns `budget_not_met` |
+| Explicit FMA calibration / residual / dot product / reciprocal composition | `certified` with CPython | One native rounding per FMA, incoming errors and independent exact reference; separate residual keeps its budget and returns `budget_not_met` |
 | Scalar conditional innovation / threshold gate | `certified` | All four native/exact flows with independent conditional references |
 | Guarded reciprocal | `certified` | Direct input guard, local denominator premise, domain includes zero |
 | Counted smoothing loop | `certified` | Original `range(count)` loop; one preserved invariant and independent exact recurrence |

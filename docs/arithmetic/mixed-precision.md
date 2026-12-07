@@ -8,7 +8,8 @@ exact-real reference and engineering budget.
 
 ## Source and arithmetic contract
 
-Use CPython 3.13/3.14, NumPy **2.4.0**, and `python_mixed: true`. The source has
+Use CPython with NumPy and set `python_mixed: true`.
+The source has
 exactly one `import numpy as np`. Parameters and returned scalar values are
 built-in binary64 floats. Each paired conversion first rounds to binary32 and
 then promotes that stored value exactly to binary64. Ordinary operations keep

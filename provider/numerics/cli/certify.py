@@ -117,7 +117,7 @@ def main():
                     'target':'lean-flare and Lean delivery'},
                     'python_mixed': {
                     'request_field':'python_mixed: true',
-                    'runtime':'CPython 3.13/3.14 and NumPy 2.4.0; selected executable/library/platform identities retained',
+                    'runtime':'CPython and compatible NumPy with binary32 storage; selected executable/library/platform identities retained',
                     'operations':'explicit float(np.float32(x)) storage round trips, scalar helpers and separately rounded binary64 arithmetic',
                     'arithmetic':{'format':'binary64','rounding':'nearest-even','subnormals':'gradual','fma':False,'reassociation':False,'storage':'binary32','conversion':'narrow-nearest-even-exact-widen'},
                     'limits':'32 graph nodes; one/two binary64 outputs; checked storage magnitude at most 2^126; binary32 arithmetic and unpaired casts need separate bridges',
@@ -125,7 +125,7 @@ def main():
                     'target':'lean with lean-flare; external producers, Rust delivery and arbitrary profile composition unsupported'},
                     'python_math': {
                     'request_field':'python_math: true',
-                    'runtime':'CPython 3.13 or 3.14 with the selected math primitives; executable and math extension identities retained',
+                    'runtime':'CPython with the selected math primitives; executable and math extension identities retained',
                     'operations':'import math; unshadowed math.fma(x,y,z) and math.sqrt(x), scalar helpers and ordinary separately rounded operators',
                     'arithmetic':{'format':'binary64','rounding':'nearest-even','subnormals':'gradual','fma':'explicit','reassociation':False},
                     'arithmetic_models':['separate-binary64 with correctly rounded sqrt','explicit-fma-binary64','explicit-fma-binary64 with correctly rounded sqrt'],
@@ -135,7 +135,7 @@ def main():
                     'target':'lean with lean-flare; no external producer, Rust delivery or profile composition yet'},
                     'scientific_arrays': {
                     'request_field':'scientific_arrays: original parameter shapes; [] for scalars',
-                    'languages':'Python with NumPy 2.4.0; Julia 1.11.7 ordinary typed vectors/helpers',
+                    'languages':'Python with NumPy; Julia 1.11.7 ordinary typed vectors/helpers',
                     'operations':'NumPy eager elementwise + - * / with equal shapes or scalar broadcasting, zeros/array(float64), outer and read-only transpose; both languages have indexed scalar loops with fresh output mutation; Julia adds typed helpers, zeros vectors and length',
                     'limits':'NumPy rank one/two; Julia vectors; dimensions 1..8, at most 32 cells per array, 64 original cells, 1024 nodes, 10000 visited statements',
                     'reference':'independent collections algebra with Mathlib matrix products, transpose and outer',

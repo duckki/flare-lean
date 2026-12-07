@@ -287,10 +287,10 @@ private theorem backward_triple (n columns : Nat) (B : Int) (f : Factor) (y : Ar
     (hdb : ∀ i, i < n → (1 / 8 : ℝ) ≤ value (f.diagonal.getD i 0.0))
     (hyb : ∀ i j, i < n → j < columns → |value (entry columns y i j)| ≤ (2 : ℝ) ^ (B + 96))
     : ⦃⌜True⌝⦄ backward n columns f y ⦃⇓ r => ⌜BackwardState n columns B n 0 r⌝⦄ := by
-  have start (step j : Nat) (hs : step < n) (hj : j < columns) :
-      (entry columns y (n - 1 - step) j / f.diagonal.getD (n - 1 - step) 0.0).isFinite = true ∧
-      BackwardAccumulator B step 0
-        (entry columns y (n - 1 - step) j / f.diagonal.getD (n - 1 - step) 0.0) := by
+  have start (step j : Nat) (hs : step < n) (hj : j < columns)
+      : (entry columns y (n - 1 - step) j / f.diagonal.getD (n - 1 - step) 0.0).isFinite = true
+        ∧ BackwardAccumulator B step 0
+            (entry columns y (n - 1 - step) j / f.diagonal.getD (n - 1 - step) 0.0) := by
     have hi : n - 1 - step < n := by omega
     have hh := divide_start B hB hB' (entry columns y (n - 1 - step) j) (f.diagonal.getD (n - 1 -
       step) 0.0)

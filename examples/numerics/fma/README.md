@@ -1,7 +1,7 @@
 # Explicit FMA kernels
 
 These requests preserve each explicit `math.fma` rounding site and an independent
-exact specification. Use CPython 3.13/3.14 and the `lean-flare` producer.
+exact specification. Use CPython and the `lean-flare` producer.
 See the [profile and trust boundaries](../../../docs/arithmetic/explicit-fma.md).
 
 | Request | Property | Expected result |

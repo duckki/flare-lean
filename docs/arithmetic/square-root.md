@@ -8,7 +8,7 @@ standard deviation, regularized norms and a normalized residual.
 
 ## Select the source and primitive contract
 
-Use CPython 3.13 or 3.14 and `python_math: true` in the request. Inspect an actual
+Use CPython and `python_math: true` in the request. Inspect an actual
 function before supplying independent specifications and engineering limits:
 
 ```sh
@@ -107,7 +107,7 @@ also tests zero, a subnormal-only domain and rational interval endpoints.
 
 [CPython's math API](https://docs.python.org/3.14/library/math.html#math.sqrt)
 describes the source function. The inspected
-[CPython 3.14.7 implementation](https://github.com/python/cpython/blob/v3.14.7/Modules/mathmodule.c)
+[Inspected CPython implementation](https://github.com/python/cpython/blob/v3.14.7/Modules/mathmodule.c)
 wraps the platform C `sqrt`; Lean's native primitive also names C `sqrt`. Mapping
 that implementation to the declared IEEE nearest/even contract remains an explicit
 runtime/libm/hardware assumption. FLARE does not prove CPython or the C library.

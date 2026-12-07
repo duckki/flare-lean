@@ -66,13 +66,13 @@ theorem finish_rescaling (n : Nat) (magnitude : Float) (a v : Array Float)
   have hδ : 0 ≤ (2 : ℝ)^(-51 : Int) * (32 * |value magnitude| + (2 : ℝ)^(-1022 : Int)) := by
     positivity
   have hbound := entries_of_energy n a hE
-  have herr (i : Fin n) :
-      |value (result.values.getD i.val 0.0) - value magnitude * matrix n n a i i| ≤
-        (2 : ℝ)^(-51 : Int) * (32 * |value magnitude| + (2 : ℝ)^(-1022 : Int)) := by
+  have herr (i : Fin n)
+      : |value (result.values.getD i.val 0.0) - value magnitude * matrix n n a i i|
+        ≤ (2 : ℝ) ^ (-51 : Int) * (32 * |value magnitude| + (2 : ℝ) ^ (-1022 : Int)) := by
     have hprod : |value (entry n a i.val i.val) * value magnitude| ≤ 32 * |value magnitude| := by
       rw [abs_mul]
       exact mul_le_mul_of_nonneg_right (hbound i.val i.val i.isLt i.isLt) (abs_nonneg _)
-    have hlarge : 32 * |value magnitude| ≤ (2 : ℝ)^(1000 : Int) := by
+    have hlarge : 32 * |value magnitude| ≤ (2 : ℝ) ^ (1000 : Int) := by
       calc
         _ ≤ 32 * (2 : ℝ) ^ (500 : Int) := mul_le_mul_of_nonneg_left hmb (by norm_num)
         _ = (2 : ℝ) ^ (505 : Int) := by

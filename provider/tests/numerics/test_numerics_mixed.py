@@ -1,6 +1,7 @@
 """Mixed storage admission, model-specific evidence and Lean rejection controls."""
 from dataclasses import replace
 from fractions import Fraction as Q
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,38 @@ EXAMPLES=ROOT/'examples/numerics/mixed'
 
 
 class MixedStorageTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('numpy') is not None,
+                         'Requires a selected NumPy installation')
+    def test_selected_numpy_storage_runtime_admission(self):
+        from numerics.runtimes.mixed import admit
+        from numerics.runtimes.scientific import numpy
+        _,_,program,_=prepare(EXAMPLES/'stored.json')
+        runtime={};admit(program,runtime)
+        self.assertEqual(runtime['libraries'][0]['version'], numpy().__version__)
+        self.assertEqual(runtime['precision_profile'],program.precision['schema'])
+        self.assertIn('narrow',runtime['primitive_contracts'])
+
+    def test_selects_compatible_cached_numpy_binary(self):
+        from importlib.machinery import EXTENSION_SUFFIXES
+        from numerics.runtimes.scientific import cached_numpy_directory
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            compatible = root / 'numpy-compatible'
+            core = compatible / 'numpy' / 'core'
+            core.mkdir(parents=True)
+            incompatible = root / 'numpy-other' / 'numpy' / '_core'
+            incompatible.mkdir(parents=True)
+            (incompatible / '_multiarray_umath.incompatible.so').touch()
+            self.assertIsNone(cached_numpy_directory(root))
+            (core / ('_multiarray_umath' + EXTENSION_SUFFIXES[0])).touch()
+            self.assertEqual(cached_numpy_directory(root), compatible)
+
+    def test_rejects_non_cpython_before_loading_numpy(self):
+        from numerics.runtimes.mixed import admit
+        with patch('platform.python_implementation', return_value='PyPy'):
+            with self.assertRaisesRegex(ToolError,'requires CPython'):
+                admit(None,{})
+
     def test_profile_preserves_original_cast_sites_and_old_identities(self):
         p=parse('python',SOURCE,'f',python_mixed=True)
         self.assertEqual([(n.op,n.args) for n in p.nodes],[('round32',('a0',))])
@@ -81,8 +114,8 @@ class MixedStorageTests(unittest.TestCase):
 
 
 @unittest.skipUnless(os.environ.get('FLARE_NUMERICS_INTEGRATION')=='1'
-                     and sys.implementation.name=='cpython' and sys.version_info[:2] in ((3,13),(3,14)),
-                     'Run make numerics-check with CPython 3.13/3.14')
+                     and sys.implementation.name=='cpython',
+                     'Run make numerics-check with CPython')
 class MixedStorageLeanTests(unittest.TestCase):
     def root(self):
         return tempfile.TemporaryDirectory(prefix='mixed-',dir=ROOT/'.cache/numerics-generated')
@@ -148,14 +181,12 @@ class MixedStorageLeanTests(unittest.TestCase):
             with patch('numerics.workflow.certification.sha',side_effect=lambda p:'changed' if str(p) in library else real_sha(p)):
                 with self.assertRaisesRegex(ValueError,'runtime library changed'):audit_run(run)
 
-    def test_missing_changed_or_incorrect_runtime_is_separate_from_proof_rejection(self):
+    def test_missing_or_incorrect_runtime_is_separate_from_proof_rejection(self):
         from numerics.runtimes.mixed import admit
         from numerics.runtimes.scientific import numpy
         _,_,program,_=prepare(EXAMPLES/'stored.json')
         np=numpy()
         with patch('numerics.runtimes.scientific.numpy',side_effect=ToolError('missing_tool','no selected numpy')):
             with self.assertRaisesRegex(ToolError,'no selected numpy'):admit(program,{})
-        with patch.object(np,'__version__','2.4.1'):
-            with self.assertRaisesRegex(ToolError,'requires 2.4.0'):admit(program,{})
         with patch.object(np,'float32',lambda x:np.float64(x)):
             with self.assertRaisesRegex(ToolError,'preflight failed'):admit(program,{})

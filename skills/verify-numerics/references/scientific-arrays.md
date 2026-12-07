@@ -3,7 +3,7 @@
 Use `scientific_arrays` for a closed scientific API, separately from
 `python_arrays` (built-in list products). Confirm the original library calls,
 dtypes, shapes and engineering requirements; keep original source and its loops.
-The provider admits Python with **NumPy 2.4.0** or **Julia 1.11.7** ordinary
+The provider admits Python with **NumPy** or **Julia 1.11.7** ordinary
 `Vector{Float64}` functions. It uses the default `lean-flare` producer.
 For selected original functions/helpers in a full Python module, add
 `python_module: true` and review the isolation premises in [delivery.md](delivery.md).

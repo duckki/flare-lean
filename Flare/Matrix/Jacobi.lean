@@ -56,7 +56,7 @@ theorem pair_update_accuracy (c s x y : Float) (M : ℝ)
   have hM0 : 0 ≤ M := hη.trans hηM
   have hxm : |value x| ≤ M := by linarith [abs_nonneg (value y)]
   have hym : |value y| ≤ M := by linarith [abs_nonneg (value x)]
-  have hbig : 4 * M ≤ (2 : ℝ)^(1000 : Int) := by
+  have hbig : 4 * M ≤ (2 : ℝ) ^ (1000 : Int) := by
     calc
       _ ≤ 4 * (2 : ℝ) ^ (500 : Int) := mul_le_mul_of_nonneg_left hM' (by norm_num)
       _ = (2 : ℝ) ^ (502 : Int) := by
@@ -225,7 +225,7 @@ theorem unit_div_accuracy (v b : Float) (a ε : ℝ)
   have hrecb : 1 / value b ≤ 2 / a := by
     apply (div_le_div_iff₀ hb0 ha0).mpr
     linarith
-  have hη : (2 : ℝ)^(-1022 : Int) ≤ 1 / a := by
+  have hη : (2 : ℝ) ^ (-1022 : Int) ≤ 1 / a := by
     apply (le_div_iff₀ ha0).mpr
     calc
       _ ≤ (2 : ℝ) ^ (-1022 : Int) * (2 : ℝ) ^ (500 : Int) :=
@@ -242,7 +242,7 @@ theorem unit_div_accuracy (v b : Float) (a ε : ℝ)
   obtain ⟨hf, hd⟩ := Flare.Binary64.Division.div_error_relative v b hv hb (ne_of_gt hb0) (by
     rw [hvb]
     exact hrecb.trans ((by apply (div_le_iff₀ ha0).mpr; linarith : 2 / a ≤ 2).trans hlarge))
-  have hde : |value (v / b) - value v / value b| ≤ 3 * (2 : ℝ)^(-50 : Int) / a := by
+  have hde : |value (v / b) - value v / value b| ≤ 3 * (2 : ℝ) ^ (-50 : Int) / a := by
     apply hd.trans
     rw [hvb]
     calc
@@ -309,7 +309,7 @@ theorem tangent_accuracy (τ : Float) (hτ : τ.isFinite = true)
   have hη : (2 : ℝ)^(-1022 : Int) ≤ D := by
     apply le_trans (b := 1) _ hD
     exact (zpow_le_one_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mpr (by norm_num)
-  have hd' : |value (τ.abs + r) - D| ≤ (2 : ℝ)^(-47 : Int) * D := by
+  have hd' : |value (τ.abs + r) - D| ≤ (2 : ℝ) ^ (-47 : Int) * D := by
     have he : |(value τ.abs + value r) - D| = |value r - Real.sqrt (1 + (value τ)^2)| := by
       rw [hav]
       dsimp [D]
@@ -317,8 +317,7 @@ theorem tangent_accuracy (τ : Float) (hτ : τ.isFinite = true)
       ring
     have h := abs_sub_le (value (τ.abs + r)) (value τ.abs + value r) D
     rw [he] at h
-    have herrd : |value (τ.abs + r) - (value τ.abs + value r)| ≤
-        3 * (2 : ℝ)^(-51 : Int) * D := by
+    have herrd : |value (τ.abs + r) - (value τ.abs + value r)| ≤ 3 * (2 : ℝ) ^ (-51 : Int) * D := by
       apply hd.trans
       calc
         _ ≤ (2 : ℝ) ^ (-51 : Int) * (2 * D + D) :=
@@ -408,7 +407,7 @@ theorem rotation_coefficients_accuracy (t : Float) (ht : t.isFinite = true) (htb
       (by norm_num : (1 : Int) ≤ 1000)))
   have hη : (2 : ℝ)^(-1022 : Int) ≤ 1 :=
     (zpow_le_one_iff_right₀ (by norm_num : (1 : ℝ) < 2)).mpr (by norm_num)
-  have hse : |value s - value t * value c| ≤ (2 : ℝ)^(-49 : Int) := by
+  have hse : |value s - value t * value c| ≤ (2 : ℝ) ^ (-49 : Int) := by
     apply hsround.trans
     calc
       _ ≤ (2 : ℝ) ^ (-51 : Int) * (1 + (2 : ℝ) ^ (-46 : Int) + 1) :=
@@ -551,7 +550,7 @@ theorem pivot_parameter_bounded (a b d : Float)
     norm_num
     linarith)
   rw [htwo] at hde
-  have hde' : |value (2.0 * b) - 2 * value b| ≤ (2 : ℝ)^(-49 : Int) * |value b| := by
+  have hde' : |value (2.0 * b) - 2 * value b| ≤ (2 : ℝ) ^ (-49 : Int) * |value b| := by
     apply hde.trans
     rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
     calc
@@ -567,7 +566,7 @@ theorem pivot_parameter_bounded (a b d : Float)
     linarith
   have hdpos : 0 < |value (2.0 * b)| := hp.trans_le hdl
   have hdne : value (2.0 * b) ≠ 0 := abs_pos.mp hdpos
-  have hquot : |value (d - a) / value (2.0 * b)| ≤ (2 : ℝ)^(54 : Int) := by
+  have hquot : |value (d - a) / value (2.0 * b)| ≤ (2 : ℝ) ^ (54 : Int) := by
     rw [abs_div]
     apply (div_le_iff₀ hdpos).mpr
     calc

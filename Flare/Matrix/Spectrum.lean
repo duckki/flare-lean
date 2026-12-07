@@ -59,8 +59,8 @@ theorem maxAbs_le (a : Array Float) (M : ℝ) (ha : a.all Float.isFinite = true)
     : value (maxAbs a) ≤ M := by
   have hfold (xs : List Float) (s : Float)
       (hx : ∀ x ∈ xs, x.isFinite = true ∧ |value x| ≤ M)
-      (hs : s.isFinite = true) (hsv : value s ≤ M) :
-      value (xs.foldl (fun a x => max a x.abs) s) ≤ M := by
+      (hs : s.isFinite = true) (hsv : value s ≤ M)
+      : value (xs.foldl (fun a x => max a x.abs) s) ≤ M := by
     induction xs generalizing s with
     | nil => exact hsv
     | cons x xs ih =>

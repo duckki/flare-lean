@@ -2,17 +2,14 @@
 from numerics.integrations.registry import ToolError
 from numerics.runtimes.scientific import numpy
 
-
 def admit(program,runtime):
     import platform
-    import sys
     from numerics.frontends.scalar import word
     from numerics.runtimes.source import math_platform
     from numerics.runtimes.scientific import admit as admit_numpy
-    if platform.python_implementation()!='CPython' or sys.version_info[:2] not in ((3,13),(3,14)):
-        raise ToolError('unsupported_tool_version','Mixed storage requires CPython 3.13 or 3.14')
-    admit_numpy(program,runtime)
-    np=numpy();tiny=2.0**-149
+    if platform.python_implementation()!='CPython':
+        raise ToolError('unsupported_tool_version','Mixed storage requires CPython')
+    np=admit_numpy(program,runtime);tiny=2.0**-149
     with np.errstate(all='ignore'):
         checks=[(1.0+2.0**-24,1.0),(1.0+3*2.0**-24,1.0+2.0**-22),
                 (tiny,tiny),(tiny/2,0.0),(tiny*1.5,tiny*2),(-0.0,-0.0)]
@@ -22,7 +19,7 @@ def admit(program,runtime):
     runtime['platform']=math_platform()
     runtime['primitive_contracts']={'narrow':'binary64-to-binary32-nearest-even-gradual-subnormals',
                                     'widen':'exact-binary32-to-binary64'}
-    runtime['qualification']='Selected NumPy 2.4.0 scalar conversion and CPython binary64 operations implement the declared IEEE contracts. Lean proves the model-backed storage conversions and numerical root; source mapping and runtime/compiler/hardware fidelity remain trusted.'
+    runtime['qualification']='Selected NumPy scalar conversion and CPython binary64 operations implement the declared IEEE contracts. Lean proves the model-backed storage conversions and numerical root; source mapping and runtime/compiler/hardware fidelity remain trusted.'
 
 
 def python_results(program,source,cases):

@@ -254,6 +254,14 @@ def replay_evidence(path, request, program):
         return  # Pre-interface certificates retain their original replay path.
     actual = json.loads((path/'obligation.json').read_text())
     expected = obligation(program, request, sha(path/request['source']))
+    scientific = expected['program'].get('scientific')
+    # Older scientific-array obligations sealed the NumPy release in the source model.
+    if scientific and scientific['runtime'] == 'numpy' and isinstance(actual, dict):
+        saved_program = actual.get('program')
+        saved_scientific = saved_program.get('scientific') if isinstance(saved_program, dict) else None
+        legacy_runtime = 'numpy-2.4.0'
+        if isinstance(saved_scientific, dict) and saved_scientific.get('runtime') == legacy_runtime:
+            scientific['runtime'] = legacy_runtime
     evidence = json.loads(evidence_path.read_text())
     if digest(actual) != digest(expected) or evidence.get('schema') != 'numerics-evidence-v1' or evidence.get('obligation_sha256') != digest(expected):
         raise ValueError('Tool evidence does not match the frozen source/domain/reference/arithmetic obligation')

@@ -284,7 +284,7 @@ def admit(source,function,configuration,language='python',model=None):
         raise Unsupported('Scientific returns require fresh collection storage, optionally with scalar results')
     outputs=sum((v.items if isinstance(v,Tensor) else [v] for v in results),[])
     if len(graph.nodes)>1024:raise Unsupported('Scientific source exceeds its 1024-node bound')
-    metadata={'schema':'scientific-arrays-v1','runtime':'numpy-2.4.0' if language=='python' else 'julia-1.11.7',
+    metadata={'schema':'scientific-arrays-v1','runtime':'numpy' if language=='python' else 'julia-1.11.7',
         'inputs':[{'name':n,'shape':configuration[n]} for n in selected],
         'outputs':[list(v.dims) if isinstance(v,Tensor) else [] for v in results],
         'accesses':accesses,'loops':loops}

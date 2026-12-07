@@ -8,6 +8,20 @@ permissions:
   contents: read
 
 jobs:
+  python-315:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.15"
+      - name: Install mixed-storage runtime
+        run: python3 -m pip install --only-binary=:all: numpy
+      - name: Check Python numerical runtime admission
+        run: |
+          python3 -m unittest discover -s provider/tests -t provider -p 'test_numerics_fma.py'
+          python3 -m unittest discover -s provider/tests -t provider -p 'test_numerics_sqrt.py'
+          python3 -m unittest discover -s provider/tests -t provider -p 'test_numerics_mixed.py'
   check:
     runs-on: ubuntu-24.04
     env:
@@ -21,8 +35,8 @@ jobs:
           python-version: "3.14"
       - name: Install pinned C parser
         run: python3 -m pip install --no-deps --target "$HOME/.cache/flare/pycparser-3.0" pycparser==3.0
-      - name: Install pinned NumPy runtime
-        run: python3 -m pip install --no-deps --target "$HOME/.cache/flare/numpy-2.4.0" numpy==2.4.0
+      - name: Install NumPy runtime
+        run: python3 -m pip install --only-binary=:all: numpy
       - name: Install Lean
         uses: leanprover/lean-action@v1
         with:

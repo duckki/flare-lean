@@ -84,7 +84,7 @@ or proof. The CLI's automatic straight-line Rust emitter is a checker aid, not
 that reusable delivery.
 
 Explicit Python `math.fma` uses a separate [source/arithmetic profile](arithmetic/explicit-fma.md)
-with CPython 3.13/3.14, `lean-flare` and Lean delivery. Its one-rounding native
+with CPython, `lean-flare` and Lean delivery. Its one-rounding native
 contract composes with ordinary separately rounded operations. The same source
 selector admits [math.sqrt](arithmetic/square-root.md), with checked nonnegative domains, rational root
 endpoints and incoming-error propagation. A separate [mixed-storage profile](arithmetic/mixed-precision.md)
